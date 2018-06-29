@@ -1,4 +1,4 @@
-Berikut ini merupakan contoh organisasi file yang mungkin dapat dicontoh. Pengorganisasian file dilakukan untuk mengelompokan berdasarkan jenis atau fungsinya. Hal ini lebih mudah untuk melakukan maintenance terhadap kode, terlebih lagi jika kita sudah mempelajari teknik MVC (Model-View-Controller). Setiap modul supplement akan dijelaskan satu per satu.
+Berikut ini merupakan contoh organisasi file yang mungkin dapat dicontoh. Pengorganisasian file dilakukan untuk mengelompokan berdasarkan jenis atau fungsinya. Hal ini lebih mudah untuk melakukan maintenance terhadap kode, terlebih lagi jika kita sudah mempelajari teknik MVC (Model-View-Controller). Setiap modul supplement akan dijelaskan satu per satu untuk bagian yang penting.
 
 ### CRUD
 Organisasi File Modul Supplement CRUD
@@ -46,4 +46,25 @@ crud
     ├── tambahMhsForm.php
     └── updateMhsForm.php
 ```
-Penjelasan setiap file akan dibahas pada bagian selanjutnya
+#### Constant.php
+File Constant.php digunakan untuk menyimpan variabel konstan. Apa itu variabel konstan ? Variable konstan adalah variable yang nilainya tidak dapat dirubah meski telah di berikan nilai baru ([PHP Manual](http://php.net/manual/en/language.constants.php)). Mengapa kita menggunakan konstan ? Karena kita hanya perlu mendeklarsikan sekali sebuah variabel, dan dapat kita berulang-ulang. Cara ini lebih efektif untuk nilai-nilai yang kita tahu tidak akan berubah, seperti, URL database, dan username atau password database. Terdapat 2 cara untuk membuat variabel konstant, tapi dalam modul ini kita menggunakan fungsi ```define(key, value)```. Contoh
+```php
+<?php
+// DB_URL merupakan nama variabel dan "localhost" merupakan isi atau value.
+define("DB_URL", "localhost");
+// Untuk memanggil variabel konstan tidak perlu menggunakan dollar sign ($)
+echo DB_URL;
+?>
+```
+#### dbConnection.php
+File dbConnection.php digunakan untuk membuat koneksi ke database. Dalam modul ini kita menggunakan library mysqli untuk melakukan koneksi ke database. Perhatikan kode baris ke-4 file dbConnection.php dibawah ini.
+```php
+<?php
+include 'Constant.php';
+$con = mysqli_connect(DB_URL, DB_UNAME, DB_PASS, DB_NAME);
+if(!$con) {
+    die("Connection failed : " .mysqli_connect_error());
+}
+?>
+```
+Dengan penggunakan konstan, argumen dari ```mysqli_connect()``` dapat dituliskan dengan cara yang lebih "bersih" dah elegan.
