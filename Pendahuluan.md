@@ -1,2 +1,0 @@
-# Untuk apa supplement ini ?
-Modul supplement ini dapat digunakan sebagai tambahan bahan belajar. Kode yang disajikan merupakan kode lengkap dan diberikan tambahan komentar (comment) pada baris-baris kode yang dirasa perlu untuk dijelaskan kembali. Anda hanya perlu melakukan import database dan meletakkan kode pada direktori web server dan kode siap dijalankan.
