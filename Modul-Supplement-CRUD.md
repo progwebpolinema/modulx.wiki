@@ -137,7 +137,7 @@ Kita akan menggunakan metode POST untuk mengirimkan data ke dalam database. File
 
 ***
 
-#### tambahMhs.php
+#### controller/tambahMhs.php
 Perhatikan kode baris ke-4 sampai ke-11 file ```tambahMhs.php```. Baris tersebut gunakan untuk mengambil nilai dari element HTML form pada ```tambahMhsForm.php```. Penulisan query ***INSERT*** dilakukan pada baris ke-13. Eksekusi query dilakukan pada baris ke-15 sampai ke-19 dengan memanfaatkan fungsi kondisi **if**. Hal ini dilakukan memberikan penanganan atau *handling* jika kita gagal melakukan insert kedalam database.
 ```php
 <?php
@@ -164,7 +164,7 @@ if(mysqli_query($con,$query)) {
 
 ***
 
-#### updateMhs.Form.php
+#### updateMhsForm.php
 Secara tampilan, tidak ada yang berbeda dengan ```tambahMhsForm.php```, namun karena dalam form update kita harus menampilkan data yang akan kita update dari database, maka kita harus melakukan query. Sebelumnya, perhatikan lagi baris ke-77 dari file ```index.php```
 ```php
 echo "<a class='btn btn-warning mr-2' href='updateMhsForm.php?id=".$row["id_mhs"]."'>Update</a>";
@@ -223,5 +223,68 @@ if(mysqli_num_rows($result) == 1) {
 <?php
 } // Kurung kurawal tutup dari if
 mysqli_close($con);
+?>
+```
+Dari file ```updateMhsForm.php``` data baru akan diproses oleh fungsi ***SET*** pada file ```updateMhs.php``` pada direktori ```controller```. Perhatikan baris ke-43.
+
+```php
+<form action="controller/updateMhs.php" method="POST">
+```
+
+Pada baris ke-51, terdapat kode digunakan untuk menyimpan data "id_mhs" dalam type input hidden. Mengapa kita menggunakan type input hidden ? Karena kita tetap membutuhkan informasi yang ada namun tidak perlu ditampilkan ke user. Data "id_mhs" akan digunakan sebagai filter WHERE saat melakukan query SET.
+```php
+<input type="hidden" name="id_mhs" value="<?php echo $row["id_mhs"]; ?>">
+```
+
+***
+
+#### controller/updateMhs.php
+Kode dibawah ini merupakan kode dari ```updateMhs.php```. Kode tersebut serupa dengan kode ```tambahMhs.php``` kecuali pada bagian query, yaitu baris ke-14.
+```php
+<?php
+include '../dbConnection.php';
+
+// Dapatkan value dari updateMhsForm.php
+$nim = $_POST["nim_mhs"];
+$id = $_POST["id_mhs"];
+$nama = $_POST["nama_mhs"];
+$tmp_lahir = $_POST["tempat_lahir_mhs"];
+$tgl_lahir = $_POST["tgl_lahir_mhs"];
+$alamat = $_POST["alamat_mhs"];
+$wali = $_POST["wali_mhs"];
+$spp = $_POST["spp_mhs"];
+
+$query = "UPDATE " .DB_TABLE_MHS. " SET nim_mhs='$nim', nama_mhs='$nama', tempat_lahir_mhs='$tmp_lahir', tgl_lahir_mhs='$tgl_lahir', alamat_mhs='$alamat', wali_mhs='$wali', spp_mhs='$spp' WHERE id_mhs=$id";
+
+if(mysqli_query($con,$query)) {
+    header("location: ../index.php");
+} else {
+    echo "Gagal";
+}
+?>
+```
+
+***
+
+#### controller/deleteMhs.php
+Perhatikan kembali baris ke-78 pada kode dalam file ```inde.php```. Dalam kode tersebut kita juga mengambil data "id_mhs" yang disimpan dalam variabel "id". Data tersebut kemudian kita kirim ke ```deleteMhs.php``` dengan menggunakan metode GET. Data "id" akan digunakan sebagai filter dalam query ***DELETE*** 
+```php
+echo "<a class='btn btn-danger' href='controller/deleteMhs.php?id=".$row["id_mhs"]."'>Hapus</a>";
+```
+Berikut merupakan kode lengkap dari file ```deleteMhs.php```
+```php
+<?php
+include '../dbConnection.php';
+
+// Dapatkan id dari index.php
+$id = $_GET["id"];
+
+$query = "DELETE FROM " . DB_TABLE_MHS . " WHERE id_mhs=$id";
+
+if(mysqli_query($con,$query)) {
+    header("location: ../index.php");
+} else {
+    echo "Gagal";
+}
 ?>
 ```
